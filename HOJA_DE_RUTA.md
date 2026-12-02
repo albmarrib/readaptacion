@@ -18,7 +18,7 @@ Decidido el 2-dic-2026: dos apps unidas por módulos (Clínica / Readaptación /
 - [x] Readaptación: casilla «Módulo Clínica» por centro (solo superadmin) + enlace «Clínica ↗» (2-dic, en local, **sin publicar**).
 - [x] Panel Centros: columnas alineadas; centro de pruebas local «KinetiQ AxonAI» (2-dic, **sin publicar**).
 - [ ] **Publicar** en Readaptación lo de la fase 1 (funciones `cambiarModulosCentro` + `resumenCentros`, y la app). Pedir permiso.
-- [ ] KinetiQ: panel de superadministrador «Clínicas» (ver todas las clínicas con recuentos).
+- [x] KinetiQ: panel de superadministrador «Clínicas» (ver todas las clínicas con recuentos). 2-dic: migración 20261202_panel_superadmin_clinicas.sql aplicada en «SaaS Osteoclinic-dev» + pantalla /clinicas; rama  (sale de la de seguridad), **sin fusionar ni publicar**. Pendiente: que el usuario lo pruebe en http://localhost:5190.
 - [ ] KinetiQ: crear clínica de prueba desde el panel (con su dueño invitado por correo).
 - [ ] KinetiQ: suspender / reactivar clínica.
 - [ ] KinetiQ: casilla «Módulo Readaptación» por clínica + botón «Readaptación ↗» en su menú.
@@ -41,7 +41,7 @@ Decidido el 2-dic-2026: dos apps unidas por módulos (Clínica / Readaptación /
 
 ## 2. Seguridad y mantenimiento de KinetiQ (antes del primer cliente)
 - [x] Fallo: una cuenta nueva podía unirse a cualquier clínica. Arreglado (2-dic): regla `handle_new_user` + registro libre desactivado en Supabase «SaaS Osteoclinic-dev». Rama `seguridad/registro-solo-por-invitacion` (commit c6bc942), **sin fusionar**.
-- [ ] Fusionar la rama de seguridad en la rama de trabajo de KinetiQ (pedir permiso).
+- [ ] Fusionar en la rama de trabajo de KinetiQ las ramas  y  (pedir permiso). Ojo: las migraciones ya están aplicadas en la base de datos aunque el código no esté publicado.
 - [ ] Proyecto Supabase original «SaaS OsteoClinic» (cbeuq…): las herramientas no tienen acceso (contraseña). Revisar en él el interruptor de registro y aplicar la misma migración `20261202_registro_solo_por_invitacion.sql` si se va a usar.
 - [ ] **Separar base de pruebas y base real**: ahora la web publicada y el localhost usan el mismo proyecto («SaaS Osteoclinic-dev»).
 - [ ] Función `invite-staff`: si se invita a un correo que ya tiene cuenta en OTRA clínica, lo cambia de clínica sin preguntar. Corregirlo (rechazar o pedir confirmación).
