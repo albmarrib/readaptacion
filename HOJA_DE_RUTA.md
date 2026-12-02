@@ -26,7 +26,8 @@ Decidido el 2-dic-2026: dos apps unidas por módulos (Clínica / Readaptación /
 - [ ] KinetiQ AxonAI: los 4 agentes de IA se copiaron **desactivados** (para no responder WhatsApp por duplicado). Si el usuario quiere el asistente en su clínica, configurarle su propio canal y activarlos.
 - [ ] KinetiQ: las facturas, bonos, recetas de ejercicios y conversaciones de Rubi NO se copiaron (las facturas llevan numeración oficial Verifactu). Crear datos de demo propios si hacen falta.
 - [ ] KinetiQ: los 29 ejercicios con vídeo son comunes a todas las clínicas (exercise_library sin clínica): base para copiarlos al centro de demos de Readaptación.
-- [ ] KinetiQ: crear clínica de prueba desde el panel (con su dueño invitado por correo).
+- [x] KinetiQ: «+ Nueva clínica» en el panel (2-dic): función `admin-create-clinic` desplegada en «SaaS Osteoclinic-dev» + formulario; rama `feature/panel-clinicas`. Comprobado que rechaza sin sesión y sin ser superadmin. **Pendiente: que el usuario cree una clínica de prueba con un correo suyo (+prueba) y compruebe el correo de invitación.**
+- [ ] KinetiQ: botón para **borrar** una clínica de prueba (con confirmación y copia antes) — hará falta para limpiar las pruebas.
 - [ ] KinetiQ: suspender / reactivar clínica.
 - [ ] KinetiQ: casilla «Módulo Readaptación» por clínica + botón «Readaptación ↗» en su menú.
 - [ ] Cuando haya dominio propio: cambiar `URL_CLINICA` (src/lib/modulos.js) y el equivalente en KinetiQ.
