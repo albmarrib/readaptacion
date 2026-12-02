@@ -1,11 +1,12 @@
 # Readaptación
 
-App web (PWA) para entrenadores y pacientes. **Lee `ESPECIFICACION.md` antes de hacer nada**: es la fuente de verdad (reglas de negocio, modelo de datos, fases).
+App web (PWA) para entrenadores y pacientes. **Lee `ESPECIFICACION.md` y `HOJA_DE_RUTA.md` antes de hacer nada**: es la fuente de verdad (reglas de negocio, modelo de datos, fases).
 
 ## Stack
 React + Vite + Tailwind CSS · Firebase (Auth, Firestore UE, Storage, Functions en Node, Hosting) · GitHub. Idioma de la interfaz: español.
 
 ## Reglas
+- Todo lo que se deje para después se apunta en el momento en `HOJA_DE_RUTA.md` (y se tacha al hacerlo).
 - Proyecto Firebase: `readaptacion-app`.
 - Nunca guardar claves de cuenta de servicio en el repositorio ni subirlas a GitHub (añadir al `.gitignore`).
 - Datos de salud: tratarlos como sensibles (RGPD). Archivos personales de pacientes, solo en bucket de la UE.
