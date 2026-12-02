@@ -19,6 +19,8 @@ Decidido el 2-dic-2026: dos apps unidas por módulos (Clínica / Readaptación /
 - [x] Panel Centros: columnas alineadas; centro de pruebas local «KinetiQ AxonAI» (2-dic, **sin publicar**).
 - [ ] **Publicar** en Readaptación lo de la fase 1 (funciones `cambiarModulosCentro` + `resumenCentros`, y la app). Pedir permiso.
 - [x] KinetiQ: panel de superadministrador «Clínicas» (ver todas las clínicas con recuentos). 2-dic: migración 20261202_panel_superadmin_clinicas.sql aplicada en «SaaS Osteoclinic-dev» + pantalla /clinicas; rama `feature/panel-clinicas` (sale de la de seguridad), **sin fusionar ni publicar**. Pendiente: que el usuario lo pruebe en http://localhost:5190.
+- [ ] KinetiQ: crear la clínica «KinetiQ AxonAI» del usuario como copia de «Osteopatia Rubi» (configuración, servicios, salas y datos de prueba) y pasar a ella la cuenta del usuario; «Osteopatia Rubi» queda para Marcos. Pendiente de que el usuario confirme qué se copia y qué hacer con los otros dos administradores que hay en Rubi.
+- [ ] KinetiQ: los 29 ejercicios con vídeo son comunes a todas las clínicas (exercise_library sin clínica): base para copiarlos al centro de demos de Readaptación.
 - [ ] KinetiQ: crear clínica de prueba desde el panel (con su dueño invitado por correo).
 - [ ] KinetiQ: suspender / reactivar clínica.
 - [ ] KinetiQ: casilla «Módulo Readaptación» por clínica + botón «Readaptación ↗» en su menú.
