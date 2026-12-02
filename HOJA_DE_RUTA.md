@@ -19,7 +19,9 @@ Decidido el 2-dic-2026: dos apps unidas por módulos (Clínica / Readaptación /
 - [x] Panel Centros: columnas alineadas; centro de pruebas local «KinetiQ AxonAI» (2-dic, **sin publicar**).
 - [ ] **Publicar** en Readaptación lo de la fase 1 (funciones `cambiarModulosCentro` + `resumenCentros`, y la app). Pedir permiso.
 - [x] KinetiQ: panel de superadministrador «Clínicas» (ver todas las clínicas con recuentos). 2-dic: migración 20261202_panel_superadmin_clinicas.sql aplicada en «SaaS Osteoclinic-dev» + pantalla /clinicas; rama `feature/panel-clinicas` (sale de la de seguridad), **sin fusionar ni publicar**. Pendiente: que el usuario lo pruebe en http://localhost:5190.
-- [ ] KinetiQ: crear la clínica «KinetiQ AxonAI» del usuario como copia de «Osteopatia Rubi» (configuración, servicios, salas y datos de prueba) y pasar a ella la cuenta del usuario; «Osteopatia Rubi» queda para Marcos. Pendiente de que el usuario confirme qué se copia y qué hacer con los otros dos administradores que hay en Rubi.
+- [x] KinetiQ: clínica «KinetiQ AxonAI» (slug `kinetiq-axonai`) creada el 2-dic como copia de «Osteopatia Rubi»: 3 salas, 4 servicios, horario, 7 pacientes, 19 citas (1 saltada por solaparse al quedar un solo profesional), 3 historias; avisos y campañas de WhatsApp marcados como enviados para no duplicar mensajes. Solo está el usuario (admin). Rubi comprobada intacta (huella) y se queda con su equipo. Aislamiento comprobado.
+- [ ] KinetiQ AxonAI: los 4 agentes de IA se copiaron **desactivados** (para no responder WhatsApp por duplicado). Si el usuario quiere el asistente en su clínica, configurarle su propio canal y activarlos.
+- [ ] KinetiQ: las facturas, bonos, recetas de ejercicios y conversaciones de Rubi NO se copiaron (las facturas llevan numeración oficial Verifactu). Crear datos de demo propios si hacen falta.
 - [ ] KinetiQ: los 29 ejercicios con vídeo son comunes a todas las clínicas (exercise_library sin clínica): base para copiarlos al centro de demos de Readaptación.
 - [ ] KinetiQ: crear clínica de prueba desde el panel (con su dueño invitado por correo).
 - [ ] KinetiQ: suspender / reactivar clínica.
