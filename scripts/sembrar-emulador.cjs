@@ -36,7 +36,7 @@ async function main() {
 
   const C = 'osteorubi'
   await db.doc(`centros/${C}`).set({ nombre: 'Osteorubi', logo: '/centros/osteorubi.jpg', estado: 'activo', creado: Timestamp.now() })
-  await db.doc('centros/kinetiq').set({ nombre: 'KinetiQ Entrenamiento Personal', estado: 'activo', creado: Timestamp.now() })
+  await db.doc('centros/kinetiq').set({ nombre: 'KinetiQ AxonAI', estado: 'activo', creado: Timestamp.now(), modulos: { clinica: true } })
   await db.doc('centros/centro-norte').set({ nombre: 'Centro Norte', estado: 'activo', creado: Timestamp.now() })
   await db.doc('pacientes/norte1').set({ nombre: 'Paciente de Centro Norte', entrenadorId: 'admin-otro', estado: 'activo', centroId: 'centro-norte' })
   for (const { uid, email, nombre, rol, pacienteId, superadmin, centroId = C } of CUENTAS) {

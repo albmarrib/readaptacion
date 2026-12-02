@@ -71,21 +71,24 @@ export default function Centros() {
                     {(() => { const p = estadoPago(c); return p.fase !== 'ok' && <span className="ml-1 rounded-full bg-red-100 px-2 py-0.5 font-medium text-red-700">{p.fase === 'plazo' ? `Sin pagar · se bloquea el ${fechaCorta(p.limite)}` : 'Entrenadores bloqueados por no pagar'}</span> })()}
                   </div>
                 </div>
-                <dl className="flex gap-5 text-center text-sm">
+                <dl className="grid w-64 grid-cols-3 text-center text-sm">
                   <div><dt className="text-xs text-slate-500">Entrenadores</dt><dd className="font-semibold">{c.entrenadores}</dd></div>
                   <div><dt className="text-xs text-slate-500">Pacientes</dt><dd className="font-semibold">{c.pacientesActivos} <span className="font-normal text-slate-400">/ {c.pacientes}</span></dd></div>
                   <div><dt className="text-xs text-slate-500">Ejercicios</dt><dd className="font-semibold">{c.ejercicios}</dd></div>
                 </dl>
-                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-600" title="Si está activo, el centro ve el enlace a la app de gestión de la clínica (KinetiQ)">
+                <label className="flex w-32 cursor-pointer items-center gap-1.5 text-xs text-slate-600" title="Si está activo, el centro ve el enlace a la app de gestión de la clínica (KinetiQ)">
                   <input type="checkbox" className="h-4 w-4 accent-teal-700" checked={c.modulos?.clinica === true} disabled={ocupado === c.id} onChange={() => alternarClinica(c)} />
                   Módulo Clínica
                 </label>
-                <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${suspendido ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`}>{suspendido ? 'Suspendido' : 'Activo'}</span>
-                {!mio && (
-                  <button className={suspendido ? 'btn btn-xs' : 'btn-sec btn-xs'} disabled={ocupado === c.id} onClick={() => alternar(c)}>
-                    {ocupado === c.id ? '…' : suspendido ? 'Reactivar' : 'Suspender'}
-                  </button>
-                )}
+                <span className={`w-24 rounded-full px-2.5 py-1 text-center text-xs font-medium ${suspendido ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`}>{suspendido ? 'Suspendido' : 'Activo'}</span>
+                {/* Hueco fijo para el botón: así las columnas quedan alineadas aunque tu centro no lo tenga */}
+                <div className="w-24">
+                  {!mio && (
+                    <button className={`w-full ${suspendido ? 'btn btn-xs' : 'btn-sec btn-xs'}`} disabled={ocupado === c.id} onClick={() => alternar(c)}>
+                      {ocupado === c.id ? '…' : suspendido ? 'Reactivar' : 'Suspender'}
+                    </button>
+                  )}
+                </div>
               </li>
             )
           })}
