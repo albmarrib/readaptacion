@@ -158,6 +158,7 @@ Pruebas en local: `firebase emulators:start --project demo-readaptacion` (requie
 ```
 centros/{cid}                       // lo crea/cambia solo una Cloud Function o un script
   nombre, logo, estado: "activo" | "suspendido", creado
+  modulos: { clinica: bool }          // módulo Clínica (KinetiQ): muestra el enlace «Clínica ↗»; solo lo cambia el superadmin (cambiarModulosCentro). Fase 1 de la integración (2-dic-2026)
   plan: "prueba", pruebaHasta, titularUid           // centros registrados por su cuenta
   aceptacion: { version, fecha, uid, email, nombre }  // condiciones + contrato de encargo aceptados
 

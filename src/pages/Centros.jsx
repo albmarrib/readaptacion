@@ -9,6 +9,7 @@ import { estadoPago, fechaCorta } from '../lib/pago'
 // Nunca muestra datos de pacientes, solo cuántos hay.
 const resumen = () => httpsCallable(funciones, 'resumenCentros')()
 const cambiarEstado = datos => httpsCallable(funciones, 'cambiarEstadoCentro')(datos)
+const cambiarModulos = datos => httpsCallable(funciones, 'cambiarModulosCentro')(datos)
 const fecha = ms => (ms ? new Date(ms).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—')
 
 export default function Centros() {
@@ -30,6 +31,14 @@ export default function Centros() {
     if (!window.confirm(aviso)) return
     setOcupado(c.id); setError('')
     try { await cambiarEstado({ centroId: c.id, estado: nuevo }); await cargar() }
+    catch (e) { setError(e.message) }
+    finally { setOcupado(null) }
+  }
+
+  // Módulo Clínica (KinetiQ): si está activo, el centro ve el enlace «Clínica» en su menú
+  const alternarClinica = async c => {
+    setOcupado(c.id); setError('')
+    try { await cambiarModulos({ centroId: c.id, modulo: 'clinica', activo: !c.modulos?.clinica }); await cargar() }
     catch (e) { setError(e.message) }
     finally { setOcupado(null) }
   }
@@ -67,6 +76,10 @@ export default function Centros() {
                   <div><dt className="text-xs text-slate-500">Pacientes</dt><dd className="font-semibold">{c.pacientesActivos} <span className="font-normal text-slate-400">/ {c.pacientes}</span></dd></div>
                   <div><dt className="text-xs text-slate-500">Ejercicios</dt><dd className="font-semibold">{c.ejercicios}</dd></div>
                 </dl>
+                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-600" title="Si está activo, el centro ve el enlace a la app de gestión de la clínica (KinetiQ)">
+                  <input type="checkbox" className="h-4 w-4 accent-teal-700" checked={c.modulos?.clinica === true} disabled={ocupado === c.id} onChange={() => alternarClinica(c)} />
+                  Módulo Clínica
+                </label>
                 <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${suspendido ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`}>{suspendido ? 'Suspendido' : 'Activo'}</span>
                 {!mio && (
                   <button className={suspendido ? 'btn btn-xs' : 'btn-sec btn-xs'} disabled={ocupado === c.id} onClick={() => alternar(c)}>

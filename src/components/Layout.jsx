@@ -9,6 +9,7 @@ import BienvenidaApp from './BienvenidaApp'
 import MarcoPaciente from './paciente/MarcoPaciente'
 import { Avatar, IconoCasa, IconoEvolucion, IconoAvisos, IconoCatalogo, IconoEntrenadores, IconoPacientes, IconoPanel, IconoRutina, IconoSalir, IconoVolumenes, IconoCentros, IconoTarjeta, LogoCentro } from './Iconos'
 import { useCentro } from '../lib/centro'
+import { URL_CLINICA, tieneClinica } from '../lib/modulos'
 import { AvisoPlazoPago, AvisoSuperPagos, useCentrosConPagoPendiente } from './AvisoPago'
 
 const ROL = { admin: 'Administrador', entrenador: 'Entrenador', paciente: 'Paciente' }
@@ -69,7 +70,18 @@ export default function Layout() {
           <LogoCentro centro={centro} tamano={plegado ? 34 : 34} claro />
           {!plegado && <span className="min-w-0 text-[15px] font-bold leading-tight tracking-tight text-white">{centro?.nombre ?? <>Entrenamiento<br />Personal</>}</span>}
         </div>
-        <nav className={`flex flex-1 flex-col gap-1 ${plegado ? 'px-2.5' : 'px-3'}`}>{enlaces.map(lateral)}</nav>
+        <nav className={`flex flex-1 flex-col gap-1 ${plegado ? 'px-2.5' : 'px-3'}`}>
+          {enlaces.map(lateral)}
+          {/* Módulo Clínica (KinetiQ): solo un enlace; no se pasa ningún dato a la otra app */}
+          {tieneClinica(centro) && (
+            <a href={URL_CLINICA} target="_blank" rel="noopener noreferrer" title={plegado ? 'Clínica (se abre en otra pestaña)' : 'Se abre en otra pestaña'}
+              className={`mt-3 flex items-center rounded-lg border border-white/15 py-2 text-[13px] font-medium text-teal-100/90 transition hover:bg-white/10 hover:text-white ${plegado ? 'justify-center px-0' : 'gap-2.5 px-3'}`}>
+              <IconoCasa width={plegado ? 20 : 18} height={plegado ? 20 : 18} />
+              {!plegado && <span className="flex-1">Clínica</span>}
+              {!plegado && <span aria-hidden="true">↗</span>}
+            </a>
+          )}
+        </nav>
         <div className={`m-2.5 rounded-xl bg-white/10 ring-1 ring-inset ring-white/10 ${plegado ? 'p-1.5' : 'p-3'}`}>
           {plegado ? (
             <button onClick={salir} title="Cerrar sesión" className="flex h-8 w-full items-center justify-center rounded-lg text-teal-100 hover:bg-white/15 hover:text-white"><IconoSalir width={18} height={18} /></button>
@@ -99,6 +111,7 @@ export default function Layout() {
               </Link>
             )}
             {botonAvatar}
+            {tieneClinica(centro) && <a href={URL_CLINICA} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium text-teal-800 md:hidden">Clínica ↗</a>}
             <button onClick={salir} title="Cerrar sesión" aria-label="Cerrar sesión" className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 md:hidden"><IconoSalir width={18} height={18} /></button>
           </div>
         </header>

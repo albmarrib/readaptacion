@@ -110,7 +110,7 @@ exports.resumenCentros = onCall({ region: REGION }, async (req) => {
       cuenta(db.collection('pacientes').where('centroId', '==', c.id).where('estado', '==', 'activo')),
       cuenta(db.collection('ejercicios').where('centroId', '==', c.id)),
     ])
-    return { id: c.id, nombre: d.nombre, logo: d.logo ?? null, estado: d.estado ?? 'activo', creado: d.creado?.toMillis?.() ?? null, plan: d.plan ?? null, pruebaHasta: d.pruebaHasta?.toMillis?.() ?? null, pagoHasta: d.suscripcion?.finPeriodo?.toMillis?.() ?? null, entrenadores, pacientes, pacientesActivos, ejercicios }
+    return { id: c.id, nombre: d.nombre, logo: d.logo ?? null, estado: d.estado ?? 'activo', creado: d.creado?.toMillis?.() ?? null, plan: d.plan ?? null, pruebaHasta: d.pruebaHasta?.toMillis?.() ?? null, pagoHasta: d.suscripcion?.finPeriodo?.toMillis?.() ?? null, modulos: { clinica: d.modulos?.clinica === true }, entrenadores, pacientes, pacientesActivos, ejercicios }
   }))
 })
 
@@ -124,6 +124,21 @@ exports.cambiarEstadoCentro = onCall({ region: REGION }, async (req) => {
   const ref = getFirestore().doc(`centros/${centroId}`)
   if (!(await ref.get()).exists) throw new HttpsError('not-found', 'No existe ese centro.')
   await ref.update({ estado, estadoCambiado: FieldValue.serverTimestamp() })
+  return { ok: true }
+})
+
+// Módulos contratados por un centro (por ahora solo «clinica»: KinetiQ). Solo el superadministrador.
+// Se acepta únicamente la lista cerrada de módulos y valores sí/no: nada más llega a la base de datos.
+const MODULOS = ['clinica']
+exports.cambiarModulosCentro = onCall({ region: REGION }, async (req) => {
+  await superActivo(req)
+  const centroId = String(req.data?.centroId ?? '')
+  const modulo = req.data?.modulo
+  const activo = req.data?.activo
+  if (!MODULOS.includes(modulo) || typeof activo !== 'boolean') throw new HttpsError('invalid-argument', 'Módulo no válido.')
+  const ref = getFirestore().doc(`centros/${centroId}`)
+  if (!centroId || !(await ref.get()).exists) throw new HttpsError('not-found', 'No existe ese centro.')
+  await ref.update({ [`modulos.${modulo}`]: activo })
   return { ok: true }
 })
 
