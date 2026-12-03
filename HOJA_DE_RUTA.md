@@ -28,6 +28,9 @@ Decidido el 2-dic-2026: dos apps unidas por módulos (Clínica / Readaptación /
 - [ ] KinetiQ: los 29 ejercicios con vídeo son comunes a todas las clínicas (exercise_library sin clínica): base para copiarlos al centro de demos de Readaptación.
 - [x] KinetiQ: «+ Nueva clínica» en el panel (2-dic): función `admin-create-clinic` desplegada en «SaaS Osteoclinic-dev» + formulario; rama `feature/panel-clinicas`. Comprobado que rechaza sin sesión y sin ser superadmin. **Pendiente: que el usuario cree una clínica de prueba con un correo suyo (+prueba) y compruebe el correo de invitación.**
 - [ ] KinetiQ: botón para **borrar** una clínica de prueba (con confirmación y copia antes) — hará falta para limpiar las pruebas.
+- [ ] KinetiQ: borrar la clínica de prueba «Test de clinica» (3-dic) y su cuenta invitada: la invitación se envió a un correo mal escrito (dominio «gmaiil.com»). El circuito funcionó; falta repetir la prueba con el correo bien escrito.
+- [ ] KinetiQ «Nueva clínica»: avisar de dominios de correo mal escritos (gmaiil, gmial, hotmial…) y pedir el correo dos veces o mostrarlo para confirmar antes de enviar.
+- [ ] KinetiQ panel: **editar** clínica (nombre, datos) y **suspender / reactivar** (bloquear el acceso de toda la clínica sin borrar datos).
 - [ ] KinetiQ: suspender / reactivar clínica.
 - [ ] KinetiQ: casilla «Módulo Readaptación» por clínica + botón «Readaptación ↗» en su menú.
 - [ ] Cuando haya dominio propio: cambiar `URL_CLINICA` (src/lib/modulos.js) y el equivalente en KinetiQ.
